@@ -112,7 +112,7 @@ why the generation half is a code gap (below), not a data gap.
 
 | # | Gap | Where it would live | Why it is not data |
 |---|---|---|---|
-| 1 | Four replacement End features: `BetterSpikeFeature`, `BetterEndSpawnPlatformFeature`, `BetterEndPodiumFeature`, `BetterEndGatewayFeature` (mixin HEAD/cancellable into vanilla's `SpikeFeature`/`EndPlatformFeature`/`EndPodiumFeature`/`EndGatewayFeature`) | the pin's feature dispatch (`horizon-world/src/worldgen/feature.rs`) — *not* the SDK's `StructuresRegistrar`, which registers `worldgen/structure` types | the placement, rotation, template choice and re-summon rules are Java logic |
+| 1 | Four replacement End features: `BetterSpikeFeature`, `BetterEndSpawnPlatformFeature`, `BetterEndPodiumFeature`, `BetterEndGatewayFeature` (mixin HEAD/cancellable into vanilla's `SpikeFeature`/`EndPlatformFeature`/`EndPodiumFeature`/`EndGatewayFeature`) | the pin's feature dispatch (`horizon-world/src/worldgen/feature.rs`) — *not* the SDK's `StructuresRegistrar`, which registers `worldgen/structure` types | the placement, rotation, template choice and re-summon rules are Java logic. **Re-gated 2026-12-15 at 7ec3f5b: `blocked(kind-mod-cannot-carry-native)`; podium/centre-gateway additionally `blocked(no-podium-dispatch-hook)` / `blocked(no-gateway-dispatch-hook)` — see the feature-dispatch section below** |
 | 2 | Three structure processors: `BlockReplaceProcessor` (placeholder→arena), `ObsidianProcessor` (obsidian/crying-obsidian randomisation by dragon kills), `DragonEggProcessor` | a native processor list, or an equivalent of the carried `horizon:pick`/`rule` processors | the mod registers processor **types** in code; the templates keep their placeholders (purple/orange/magenta/gray/red concrete) |
 | 3 | Dragon-fight rewrite (`EndDragonFightMixin` 504 lines, `DragonRespawnStage`, `ExtraFightData`, `PrimaryLevelDataMixin`), the bell sound, egg-on-resummon | `game/dragon.rs` at the pin | fight state and stage machine, plus `level.dat` state |
 | 4 | `/end_island reset [forceNewPortalPos]` (permission 2) | a native command | code |
@@ -158,9 +158,12 @@ config slice must supply its own labels. Nothing was changed.
 
 Publishing-format pass over the same carry: no behaviour change, no Rust, no hooks. The manifest
 (`content/horizon-mod.toml`) is bumped to `version = "0.2.0"` (and the stale `(0.1.0)` in its comment
-updated); every other field and comment is unchanged. `LICENSE`, `LICENSE-GPL-3.0` and
-`LICENSE-NOTICE.md` stay at the port root (the content fence does not take a licence path inside the
-package).
+updated); every other field and comment is unchanged. (Corrected 2026-12-16,
+the 0.2.2 licence slice below: the claim that the content fence takes no
+licence path was wrong — the sentence that followed it in the old text said
+`LICENSE`, `LICENSE-GPL-3.0` and `LICENSE-NOTICE.md` stay at the port root
+only, which contradicts `LICENSE-NOTICE.md:22-25,45-47`. They now ship
+inside the package; see the licence-fix section at the end of this file.)
 
 - **Carry re-checked against `YungsBetterEndIsland-1.21.1-NeoForge-3.1.2.jar`:**
   `python3 tools/carry_content.py --check` → **`carry is current: 46 files, manifest 6389728c859cb572`**
@@ -361,6 +364,7 @@ on its first correctly-invoked run; assertions were not weakened.
 | 41 structure templates | tested: 4 placed with exact censuses (L1); all 41 byte-identical to the jar (`carry-check`) with the 56-state 26.3 audit still 0 missing; the other 37 are not individually placed by the harness (historical scope, unchanged) |
 | Block tags (`dragon_immune` addition, gateway tag) | tested: merged table exact (L1) |
 | Lang files | carried verbatim; dead Fabric-autoconfig namespace upstream (see above) — no in-game string assertion exists or was added |
+| Licence texts in package (`LICENSE`, `LICENSE-GPL-3.0`, `LICENSE-NOTICE.md`) | tested (0.2.2 licence slice below): absent in 0.2.1, present byte-identical at the package root in 0.2.2, `license = "LGPL-3.0-only"` declared in the packaged manifest |
 | Recipes / loot / registries of new blocks or items | none in the jar (0 files) — nothing to prove |
 | Replacement End features, processors, dragon fight, `/end_island`, config (gaps 1–5 above) | not ported (unchanged). The 2026-11-25 `blocked(no-feature-dispatch)` gate was measured at `0a875da`; at 7ec3f5b a feature registrar exists — re-gate is the next slice, not assumed here |
 
@@ -404,3 +408,203 @@ or vanilla-only control world keeps the vanilla platform census;
 id is refused. If the registrar cannot reach vanilla feature dispatch,
 close as `blocked(<exact symbol>)` with the audit log — and keep L1–L4
 above green on the same bytes either way.
+
+## Feature-dispatch re-gate at 7ec3f5b (2026-12-15) — `blocked(kind-mod-cannot-carry-native)`
+
+Gate/audit-only slice (no native code added, no manifest/kind change, no
+bump). Full census: `ports/_shared/evidence/betterendisland/featuredispatch-gate.log`;
+keep-green legs: `ports/_shared/evidence/betterendisland/featuredispatch/`.
+
+**Kind ruling first.** Registry main re-verified via the GitLab API at the
+gate: `kind = "mod"`, `owners = ["AdLf0208"]`. (Honest discrepancy: the API
+snapshot then showed only the 0.2.0 record and MR search only !1300 merged,
+while dispatch stated 0.2.1 published as !2225; either way 0.2.1 is not
+duplicated and `kind = "mod"` is the verified fact.) Kind is permanent at
+first publication (AGENTS.md ruling 2026-11-21): the registry refuses a
+kind change (`error: xtonesreworked: its kind can't change`; silentgems
+the same wall), and a content-first entry that later needs code "cannot
+ship under that id". Route verdicts: content-only sufficient? **No**
+(below). Native under this id? **No** (the refusal). Maintainer kind
+change? Possible, maintainer-only, not executed or assumed here. New id
+for the native build? Possible, orchestrator/maintainer decision. Stay
+data-only? Current state.
+
+**Census (pin 7ec3f5b).** Registration exists now — `Registrar::
+register_feature_type` / `FeaturesRegistrar::add_feature_type` /
+`FeatureType::place(context, origin)` (SDK `horizon-mod-vocab/src/parts/
+features.rs:20-48`, `src/world/feature_type.rs:25-35`) — but it is
+**native-only by construction** (`feature_type.rs:38-41`: "feature types
+are native-only"; the wasm registrar panics). Engine side:
+`mod_features.rs decode` refuses `minecraft:` ids ("Vanilla's namespace
+is never a mod's") and `feature_graph.rs:810` falls back to registered
+mod types before `BasicFeature`. `FeatureContext` has seed/random/state/
+set_block but **no template API**: a native placer places block-by-block.
+
+| Gap-1 feature | Vanilla dispatch at 7ec3f5b | Content-only? | Native FeatureType? |
+|---|---|---|---|
+| spike (36 pillar templates, variant by height, seed rotation) | worldgen biome step → `minecraft:end_spike`; `end_spike.rs place()` uses JSON spikes if non-empty else `spikes_for_seed(seed)`; builds vanilla pillars; dragon crystals independently use `spikes_for_seed` (`game/mobs/dragon.rs`) | **No**: fixed JSON spikes are seed-independent vanilla pillars and desync from crystals; `minecraft:template` + fixed positions cannot derive seed centres/heights/variant-by-height | Yes (registered type + placed-feature redirect) — kind wall |
+| spawn platform (290) | biome step → placed `end_platform` fixed [100,49,0] → `BasicFeature::EndPlatform` 5x5 disc | Mechanics exist (content entries replace bundle entries by id; `minecraft:template` decodable) but `TemplateFeature` origin semantics differ from upstream offset placement, and platform alone is not gap1-sufficient | Yes — kind wall |
+| podium (tower templates + processors) | **no placed_feature exists**; `game/world/end.rs place_podium` hand-codes the disc, never decoding `end_podium_active.json`; no podium hook in surface | **No** | **No** via registration — `blocked(no-podium-dispatch-hook)` |
+| gateway (36) | outer return gateways: `end_gateway_return` worldgen feature in `end_highlands` step; centre gateway: `game/world/end.rs place_gateway` hand-codes the frame on dragon death | outer only, mechanically; centre **No** | outer yes; centre **No** — `blocked(no-gateway-dispatch-hook)` |
+
+**Verdict: `blocked(kind-mod-cannot-carry-native)`** for the reachable
+parts (spike/platform/outer-gateway require native registration), with
+podium and centre-gateway additionally blocked on missing dispatch hooks
+at any kind. Options recorded for the orchestrator: (O1) maintainer-side
+kind change, then a native FeatureType slice; (O2) a new registry id for
+the native build; (O3) stay data-only. This slice executes none of them.
+
+**Audit close (package unchanged).** Package before and after: 0.2.1,
+216,203 B, sha256 `7a95873b3e286b8c45cca8e12f3747d392b03935ee2c2cf71e8efeac95f1d34c`.
+`carry_content.py --check` current (46 files); `cargo horizon-mod check`
+forwarded exit 0; `fits` forwarded exit 2 (content mod, doesn't apply);
+L1–L4 rerun green on the unchanged bytes (`featuredispatch/e2e-*.log`):
+default PASS + EXIT:0 with every census exact as in the recut section,
+control PASS + EXIT:0, selftest FAIL + EXIT:1, CONTROL_FAIL FAIL + EXIT:1.
+No fresh-End generation census was run, because no content route exists
+to prove — claiming one would fake the gate. `check-e2e-logs --strict`
+exit 0; `check-slice --strict` exit 1 structural only (root `[native]`
+manifest assumption vs this port's `content/` manifest — never fabricated).
+
+Skills: superpowers/using-superpowers, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices, rust-review (no Rust source written: audit only, so fmt/clippy/test do not apply; cargo horizon-mod check green)
+
+## Next slice
+
+Orchestrator decision first (O1/O2/O3 above) — no implementation brief
+can be written for this id until the kind route is chosen. If O1 (kind
+change granted): native FeatureType slice registering
+`betterendisland:spike` / `:platform` types (seed from `FeatureContext::seed`,
+variant by computed spike height, block-by-block template placement),
+redirecting `placed_feature/end_spike` + `end_platform` through the
+native package's data; proof = fresh `--seed` The End world with no
+`/place` — centre platform census 290 (obsidian 121) at the vanilla
+fixed position and pillar templates at `spikes_for_seed` centres;
+vanilla differential (no dev mod) keeps vanilla censuses; unknown
+feature id refused; `SELFTEST=1` inverts one count → EXIT:1; L1–L4 stay
+green. Podium/centre-gateway stay blocked until upstream adds a hook at
+`place_podium`/`place_gateway` — re-check at every repin before other
+work. If O3: no next code slice for this port; the data half is final at
+0.2.1 and the gap rows stand as recorded.
+
+## Licence fix 0.2.1 -> 0.2.2 (2026-12-16) — ship the LGPL texts in the package (PR #2225 item 3)
+
+Fix slice for horizon-mods PR #2225 CHANGES_REQUESTED item 3 (missing licence
+attribution). Gate log first: `ports/_shared/evidence/betterendisland/licence-fix/gate-1.log`
+plus `gate-pr-comments.txt`, `gate-main-entry.toml`, `gate-author-tag-tree.txt`.
+
+- **Review (verbatim, in gate log).** levzzz5154: "the entry declares
+  `license = "LGPL-3.0-only"`, but the staged `betterendisland.hmod` archive
+  (47 entries) ships no `LICENSE`, `LICENSE-GPL-3.0`, or `LICENSE-NOTICE`
+  file, and `horizon-mod.toml` omits `license`." NikitaMGrimm item 3:
+  "ships no licence or notice file among its 47 entries,
+  `LICENSE-GPL-3.0` is absent from the `betterendisland-0.2.1` source tag
+  tree, and `LICENSE-NOTICE.md:22-25,45-47` states that `LICENSE` and
+  `LICENSE-GPL-3.0` ship/travel with the mod (conflicting with
+  `notes.md:161-163`)."
+- **Gate measurements.** `licence-gate` exit 0 (LGPL-3.0-only, dispatchable);
+  `dispatch-gate` exit 0 ("OURS on main … publish an Update, never an Add").
+  PR #2225 re-checked at gate time: `state: OPEN`, `mergedAt: null`,
+  `headRefName: submit/betterendisland-0.2.1`, levzzz5154 CHANGES_REQUESTED.
+  Registry main entry head: single version 0.2.0
+  (`93c7105f…15cdcf`); 0.2.2 unused anywhere. Frozen 0.2.1 package re-measured:
+  216,203 B, sha256 `7a95873b…d34c`, 47 entries, no licence entries.
+  Author repo resolved from the registry `source` field:
+  `AdLf0208/yungs_better_end_island`; its `betterendisland-0.2.1` tag tree
+  contains `LICENSE` and `LICENSE-NOTICE.md` but **not** `LICENSE-GPL-3.0`.
+  Contradiction quoted side by side in the gate log:
+  `LICENSE-NOTICE.md:22-25,45-47` (texts ship/travel) vs `notes.md:161-163`
+  (texts stay at the port root only). Resolved in favour of
+  `LICENSE-NOTICE.md`; the 2026-11-18 notes paragraph now records the
+  correction instead of the false fence claim.
+- **TDD red first.** New `tools/check_licence_package.py` against the frozen
+  0.2.1 package: 4 defects (three files absent, `license` omitted), EXIT:1
+  (`licence-fix/red-check.log`). After the fix it is green (`green-check.log`,
+  EXIT:0): 50 entries, three files byte-identical to the port root, licence
+  declared. `cmp` of each zipped file against the port root also clean.
+- **Packaging path (the real builder, not a hand zip).**
+  `cargo horizon-mod build` in `content/` packs only manifest + `assets/` +
+  `data/` (+ `icon.png`) for content mods — root `LICENSE*` files are packed
+  only for code mods (`source_file`/`has_source` in the pin's
+  `horizon-mod-package`), measured live (still 47 entries with the files in
+  `content/`). The established campaign pattern (regions_unexplored
+  `tools/notice.py`) is followed: new `tools/notice.py` appends the three
+  texts post-build deterministically (fixed 1980 timestamp, order kept).
+  `tools/carry_content.py` now also syncs the three files into `content/`
+  on write and verifies them in `--check` (still `carry is current: 46
+  files, manifest 6389728c859cb572`). Build+inject twice: byte-identical,
+  232,491 B, sha256 `331373a2b0517c0b78c47f7cfe7cd5093f63db2c5ed1aa778428fe54ab38a054`,
+  50 entries. `cargo horizon-mod check` EXIT:0 (`betterendisland 0.2.2 (mod,
+  API 0.2, both)`, `no code: content only`); `fits` EXIT:2 (content mod,
+  doesn't apply — the tool's not-applicable status, same as every prior
+  slice of this port); `verify-sdk-package.py` 1/1 EXIT:0.
+- **Manifest.** `content/horizon-mod.toml`: version 0.2.1 -> 0.2.2 (comment
+  updated), `license = "LGPL-3.0-only"` added in the form the 26.3 content
+  schema accepts (`check` green above). Data bytes unchanged (46 carried
+  files byte-identical, carry-check clean).
+- **In game.** Local shared-game legs on the new bytes (hosted leg below):
+  default PASS + EXIT:0 with every 0.2.1 census exact (spawn_platform 290 =
+  obsidian 121 …, tower_initial 3794, pillar 1182, gateway 36, unknown id
+  refused); `MODE=selftest` FAIL + EXIT:1 naming the observed value
+  ("minecraft:obsidian count 121, expected 999"). Logs:
+  `licence-fix/e2e-local-default.log`, `e2e-local-selftest.log`. Headless:
+  no screenshot leg exists in this harness; no visual claim is made.
+- **Hosted.** `gh-slice.sh prepare` dry-run EXIT:1 on this layout
+  (`horizon-mod.toml missing`, manifest lives under `content/`), so the
+  manual content-only template adaptation (BDT run 49679149426 form) was
+  used on branch `test/github-actions-betterendisland` of
+  `AdLf0208/yungs_better_end_island` at commit `35e3d51`, carrying the exact
+  slice bytes (content/, tools/, licence texts, delivered 0.2.2 `.hmod`).
+  Route quoted: `ROUTE_BACKEND=circle … spend-Circle-first remaining 29631 >
+  50% (GH core 90%)` (`licence-fix/route.log`); disposition: manual GH
+  workflow, because `gh-slice prepare` refuses this content layout for
+  either backend (root-manifest assumption) and the brief prescribes the
+  BDT manual form. Run **49684309704** (branch head `35e3d51`):
+  ladder success (licence check PASS EXIT:0 on the delivered package;
+  package build+inject twice on the runner byte-identical to each other,
+  `8a731536…` / 226,630 B; `check` CHECK_EXIT:0; `fits` FITS_EXIT:2
+  not-applicable) and e2e success — default PASS + EXIT:0 with the same
+  censuses, inverted `MODE=selftest` FAIL naming obsidian 121 vs 999 +
+  EXIT:1. Logs mirrored at
+  `licence-fix/hosted-run-49684309704/artifacts/` (+ `run.json`,
+  `full-job-log.txt`). Honest discrepancy: the runner-built package
+  (226,630 B) differs from the locally built delivered package
+  (232,491 B, `331373a2…`) in compressed bytes (same 50 entries, same
+  source bytes, different tool build); the workflow's `cmp` against the
+  delivered file therefore did not print its success line (it runs under
+  `set +e`), while the e2e leg itself launched the committed delivered
+  `betterendisland.hmod` via `--dev-mod`, so the in-game proof is on the
+  exact delivered bytes. No `e2e-shots` artifact was exported (headless
+  harness captures no frames): text assertions only, as stated.
+
+Skills: superpowers/using-superpowers, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices (no Rust source in this slice: content-only package, so fmt/clippy/test do not apply; cargo horizon-mod check green)
+
+- Changelog 0.2.2: Ship the LGPL-3.0 and GPL-3.0 licence texts and
+  LICENSE-NOTICE.md inside the package (50 entries) and declare
+  `license = "LGPL-3.0-only"` in the packaged manifest, fixing PR #2225
+  item 3. Content data unchanged (46 files byte-identical to 0.2.1);
+  re-proven in game: tag merge and four template censuses exact, unknown
+  template id refused, selftest inversion fails as required.
+- **Orchestrator publish step (not done here, by brief):** push the source
+  tag tree fix to `AdLf0208/yungs_better_end_island` — the
+  `betterendisland-0.2.2` tag/release must carry `LICENSE-GPL-3.0` at its
+  root (missing from the 0.2.1 tag tree) beside `LICENSE`,
+  `LICENSE-NOTICE.md`, `content/LICENSE-GPL-3.0`, the updated
+  `content/horizon-mod.toml` (0.2.2 + license), `tools/notice.py`,
+  `tools/check_licence_package.py` and the updated `tools/carry_content.py`;
+  and the registry entry on PR #2225 needs the 0.2.2 record plus the
+  upstream-repository link levzzz5154 asked for (item 3's second half:
+  `mods/betterendisland.toml:5-11` omits a link to the original upstream
+  repository — that edit is the publish step's, not this slice's). This
+  slice edits no registry files.
+
+## Next slice
+
+Publish 0.2.2 (orchestrator step above), then the still-open kind decision
+(O1 maintainer kind change / O2 new id / O3 stay data-only) gates any
+native feature-dispatch work — unchanged from the section above. In-game
+assertion for that slice stays as recorded there: fresh-seed The End world,
+spawn_platform census 290 (obsidian 121) at the vanilla position with no
+`/place template`, vanilla differential, `MODE=selftest` inversion EXIT:1,
+unknown id refused; re-check `blocked(kind-mod-cannot-carry-native)` /
+`blocked(no-podium-dispatch-hook)` / `blocked(no-gateway-dispatch-hook)` at
+every repin before other work.

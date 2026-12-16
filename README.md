@@ -9,7 +9,7 @@ language files and its icon.
   and Acarii (Modrinth project `2BwBOmBQ`).
 - Licence: **LGPL-3.0-only** — see `LICENSE`, `LICENSE-GPL-3.0` and
   `LICENSE-NOTICE.md`.
-- Port version: `0.2.1` (the package's own version; the upstream version is in
+- Port version: `0.2.2` (the package's own version; the upstream version is in
   `notes.md`).
 - Pin: Horizon `7ec3f5b46c2cd06bff377e8080bffef3e7edff19`, mixins
   `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, game `26.3` (re-cut from the
@@ -43,7 +43,8 @@ shows its placeholders. That is the recorded gap, not an accident — see
 
 ```sh
 cd content && cargo horizon-mod build          # content/target/horizon-mod/betterendisland.hmod
-cargo horizon-mod check betterendisland.hmod   # 47 entries, content only
+python3 tools/notice.py content/target/horizon-mod/betterendisland.hmod  # add LICENSE* (root files are not packed for content mods)
+cargo horizon-mod check betterendisland.hmod   # 50 entries, content only
 python3 tools/carry_content.py --check         # content/ still matches the jar
 ```
 

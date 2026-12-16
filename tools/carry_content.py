@@ -68,6 +68,12 @@ SKIPPED = {
 }
 
 
+#: Licence texts that must also ship inside the package (PR #2225 item 3):
+#: copied byte-identical from the port root into ``content/`` so the
+#: ``cargo horizon-mod build`` packer includes them at the package root.
+LICENCE_FILES = ["LICENSE", "LICENSE-GPL-3.0", "LICENSE-NOTICE.md"]
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -295,6 +301,13 @@ def main() -> int:
                 drift.append(f"missing {path}")
             elif target.read_bytes() != payload:
                 drift.append(f"differs {path}")
+        for name in LICENCE_FILES:
+            target = args.out / name
+            source = PORT / name
+            if not target.is_file():
+                drift.append(f"missing licence file {name} in content/")
+            elif not source.is_file() or target.read_bytes() != source.read_bytes():
+                drift.append(f"licence file {name} in content/ differs from port root")
         if not args.manifest.is_file():
             drift.append(f"missing {args.manifest}")
         elif args.manifest.read_text() != text:
@@ -311,6 +324,10 @@ def main() -> int:
         target = args.out / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(payload)
+    for name in LICENCE_FILES:
+        target = args.out / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((PORT / name).read_bytes())
     args.manifest.write_text(text)
     print(
         f"carried {len(files)} files ({manifest['carried_bytes']} B) into {args.out};\n"

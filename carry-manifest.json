@@ -1,0 +1,836 @@
+{
+ "jar": {
+  "file": "betterendisland-1.21.1-NeoForge-3.1.2.jar",
+  "size": 398130,
+  "sha256": "8005f1ea798d09fc05dad07a21ed1f393a523a718197cdbd37b1ce6d9a17e4a4",
+  "sha512": "02923a1a97eb81ec13d69bdc6b7e8b36dfb9e6f1a98adfcf103707ec3afde35831ccd4b210e9b3a9c7662541c38ea593a3d94c12171b4072ea7feafa75c95f96",
+  "modrinth_version": "I52NZ1qK",
+  "mod_version": "1.21.1-NeoForge-3.1.2",
+  "jar_license": "license=\"LGPLv3\"; LICENSE_YungsBetterEndIsland = LGPL v3 text"
+ },
+ "carried_bytes": 329963,
+ "carried": [
+  {
+   "path": "assets/betterendisland/lang/en_us.json",
+   "size": 1940,
+   "sha256": "4ad0a7b9419139fb46027451c646fb53e4a90be64a5cc63280095b09c8544634"
+  },
+  {
+   "path": "assets/betterendisland/lang/ru_ru.json",
+   "size": 915,
+   "sha256": "bdb80acb43f287658cff32e97e9e174cc233cc9ea25868521ecade3537a71f21"
+  },
+  {
+   "path": "data/betterendisland/structure/gateway.nbt",
+   "size": 654,
+   "sha256": "234e89eae64ae96f430b3724dfae4240550150e2f9db838b47fbf8d4d74ea91f"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_bottom_1.nbt",
+   "size": 3400,
+   "sha256": "949e0c7b7ac1046159933b14f33b56739b45612c44db569fe603f9338b7a1d50"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_bottom_2.nbt",
+   "size": 4263,
+   "sha256": "f6cd73a6b53ddec59fa36a1f90a19d2e3e95755ae1e0663eed0c8bfae91e89ca"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_bottom_3.nbt",
+   "size": 5222,
+   "sha256": "01dc9ae84b6f2e77d5fc742de4db084e50308e9a3e41a1c3b8f6f33587d5a27f"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_bottom_4.nbt",
+   "size": 3996,
+   "sha256": "6eb6a3382d8e0bb4f843e8b1aef69025c72e08548c3b0191818c5bda8318c3ea"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_bottom_5.nbt",
+   "size": 5055,
+   "sha256": "5d9e17b346bf1ab0d8332b6293c74d5cd4f6bb4b7e1b42d0340c574d5255f8e0"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_bottom_6.nbt",
+   "size": 6217,
+   "sha256": "0762dae95f3929cf2cc58a8864f98d82645bfe7ed35770d484944a28f04e1609"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_bottom_7.nbt",
+   "size": 4586,
+   "sha256": "66d28b8acd2743b4697a3d1f20109a3e17bc01dc1c6a23b3afd6df1084f16824"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_bottom_8.nbt",
+   "size": 5808,
+   "sha256": "c4b3e299d5baca58bdd09538a81b0a14e2325c06fcdab6de52ead6a46530d219"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_bottom_9.nbt",
+   "size": 7210,
+   "sha256": "a54c99b881915c7a5a4e8a4024b4d2c85d4303261f58fb35a30bf50ee531ad06"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_broken_1.nbt",
+   "size": 4055,
+   "sha256": "e89f362a2f446f0b2091d2894eb3e28c0d5ea07d827b432ecbcf95c0063bf73e"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_broken_2.nbt",
+   "size": 5109,
+   "sha256": "47d8e55d1c266a7101edc14d9f5becc3338b05192664f0b192b47b4466dc11fd"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_broken_3.nbt",
+   "size": 6156,
+   "sha256": "3a24db50160f3b2418f336bc309f223e0fa398fd63e5e0612b8f3de18c192835"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_broken_4.nbt",
+   "size": 4665,
+   "sha256": "e995c45674b945a6b48fdaa2ffc03216572cfc67f9cac28033530e105e064a1b"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_broken_5.nbt",
+   "size": 5902,
+   "sha256": "772803f380817d12a08f9904765589d7913357480338a6bf919827dfbf40655b"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_broken_6.nbt",
+   "size": 7187,
+   "sha256": "d8fd38eae0a2d13cba5abff11b986381164c372787f1521a18c6ecefe81b0b5a"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_broken_7.nbt",
+   "size": 5264,
+   "sha256": "e80030a8b5751253bab285126dbfcc02b833e7060a21719e56ef70483dfe23a9"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_broken_8.nbt",
+   "size": 6785,
+   "sha256": "7b9f2ee7f819acf7cc893bcdd09f037900e8d2850e9c86e253ef50c65abc9372"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_broken_9.nbt",
+   "size": 8316,
+   "sha256": "cb6dd917ee454d81b1cd405a78b1725eb28119c2e263e2710479595166fdaec9"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_guarded_1.nbt",
+   "size": 4585,
+   "sha256": "bebda28e7301aedf1009a91fd24b9c6b681f3e9bf14ced818b599625aa7e58ed"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_guarded_2.nbt",
+   "size": 5831,
+   "sha256": "46b46874889d267b7f1952a60ae0c307b27072e3d6dda6be9fb6b65f7413ccaa"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_guarded_3.nbt",
+   "size": 6874,
+   "sha256": "a99fb66d57d8b7e49b5381ed56423dfa87ac4322e7fbaf339c622afc6a4efb24"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_guarded_4.nbt",
+   "size": 5199,
+   "sha256": "75b2a8285bccc814df499a3d8e51d7d0c801c7fbec58dce1940dbf61094d0c97"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_guarded_5.nbt",
+   "size": 6637,
+   "sha256": "781f0bd7fd4fe2b09cc396da2a422b0b6c6fb522a55469e912907e1d9065b1f9"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_guarded_6.nbt",
+   "size": 7915,
+   "sha256": "df6209899e188111163749478df543949a285234084b020a36db10cec8e86068"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_guarded_7.nbt",
+   "size": 5794,
+   "sha256": "e4c473c68513bd9a982436b1a36eee32b638ff7a17b37fe548906207d6548ca6"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_guarded_8.nbt",
+   "size": 7493,
+   "sha256": "85cc6240757a106faa485dff71b82a51deb3ed46ad6fdcf383c235c500f078fe"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_guarded_9.nbt",
+   "size": 9056,
+   "sha256": "c08f4c54a3dab69f195d02aaf819fc4a408af2e6780f19d81d6dccf082e711d2"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_initial_1.nbt",
+   "size": 3731,
+   "sha256": "6a2634cd2c84fcae0195d0f3209c6af53150f7ed219a510f226b05bc9d73321c"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_initial_2.nbt",
+   "size": 4687,
+   "sha256": "d1d4090ff4bf5f9d036b9411e79fe4ecf6c52e7c0ced856767f929f27727be7e"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_initial_3.nbt",
+   "size": 5726,
+   "sha256": "d8f4ab0c409f5f348de264edc24263de0faa490f179a8d26ae4a4e0b3b302bb9"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_initial_4.nbt",
+   "size": 4335,
+   "sha256": "7abdf693d0db94a08e724dd5ecd6259097f02285c9dd1052b77b1da8d6658769"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_initial_5.nbt",
+   "size": 5486,
+   "sha256": "a2a41ff90b8f437be58d0f4a846f4b47d3a449547c34001ffb84647c7bf7fb6f"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_initial_6.nbt",
+   "size": 6771,
+   "sha256": "70afd5e9fe467cc8885e7c7e8c49e3c4e07aa77abf20f77b0021a8720be8644b"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_initial_7.nbt",
+   "size": 4925,
+   "sha256": "edbf222d553a1961096970897519f6419bea171e763a3eda1288b84ab8164e98"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_initial_8.nbt",
+   "size": 6278,
+   "sha256": "133cff3feb75ecdd786ce1b3cf5d6d58d0f27cc1c8ddb839e0d309c8fd88527b"
+  },
+  {
+   "path": "data/betterendisland/structure/pillar_initial_9.nbt",
+   "size": 7816,
+   "sha256": "115da8914c0a354db4edb0ab27b8ab7a94542223a41eef0af57c11a5ea347786"
+  },
+  {
+   "path": "data/betterendisland/structure/spawn_platform.nbt",
+   "size": 1755,
+   "sha256": "a2c8bf1175473939bbf003da8f186f4f81f4496f57ed124c78fde49d23902c1b"
+  },
+  {
+   "path": "data/betterendisland/structure/tower_bottom_open.nbt",
+   "size": 1970,
+   "sha256": "d6a64692a15069b74653ad6a403f49601412deea8bbc5d2710bf39a6b1f7732e"
+  },
+  {
+   "path": "data/betterendisland/structure/tower_broken.nbt",
+   "size": 48968,
+   "sha256": "8831cedb2b4cad9ab63e1237cb3af1389275f7114f4f3a8f5120f76a8821f4d5"
+  },
+  {
+   "path": "data/betterendisland/structure/tower_initial.nbt",
+   "size": 49016,
+   "sha256": "36d155015ca55d1cbef81e3755a082255c37afafaf2c1e024288424d941ef7cf"
+  },
+  {
+   "path": "data/betterendisland/tags/block/end_gateway_cannot_place_player_on.json",
+   "size": 165,
+   "sha256": "e46f9ce829c0357ee986bd35cb07e21097e6cb4af18a53e222b64020dd6a28cc"
+  },
+  {
+   "path": "data/minecraft/tags/block/dragon_immune.json",
+   "size": 200,
+   "sha256": "5fcb3329244f57623d02a4767eb46cf85e32a38471d0689be4ed273da3a3c708"
+  },
+  {
+   "path": "icon.png",
+   "size": 16045,
+   "sha256": "35dad55356ac1e0adcf531bb14ffce75b54270778be7118650c26332cd0b11c4"
+  }
+ ],
+ "template_families": {
+  "templates": 41,
+  "data_versions": [
+   "3955"
+  ],
+  "sizes": {
+   "gateway.nbt": [
+    3,
+    9,
+    3
+   ],
+   "pillar_bottom_1.nbt": [
+    19,
+    67,
+    19
+   ],
+   "pillar_bottom_2.nbt": [
+    19,
+    67,
+    19
+   ],
+   "pillar_bottom_3.nbt": [
+    19,
+    67,
+    19
+   ],
+   "pillar_bottom_4.nbt": [
+    19,
+    67,
+    19
+   ],
+   "pillar_bottom_5.nbt": [
+    19,
+    67,
+    19
+   ],
+   "pillar_bottom_6.nbt": [
+    19,
+    67,
+    19
+   ],
+   "pillar_bottom_7.nbt": [
+    19,
+    67,
+    19
+   ],
+   "pillar_bottom_8.nbt": [
+    19,
+    67,
+    19
+   ],
+   "pillar_bottom_9.nbt": [
+    19,
+    67,
+    19
+   ],
+   "pillar_broken_1.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_broken_2.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_broken_3.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_broken_4.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_broken_5.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_broken_6.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_broken_7.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_broken_8.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_broken_9.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_guarded_1.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_guarded_2.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_guarded_3.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_guarded_4.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_guarded_5.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_guarded_6.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_guarded_7.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_guarded_8.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_guarded_9.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_initial_1.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_initial_2.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_initial_3.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_initial_4.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_initial_5.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_initial_6.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_initial_7.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_initial_8.nbt": [
+    19,
+    69,
+    19
+   ],
+   "pillar_initial_9.nbt": [
+    19,
+    69,
+    19
+   ],
+   "spawn_platform.nbt": [
+    7,
+    22,
+    7
+   ],
+   "tower_bottom_open.nbt": [
+    7,
+    11,
+    7
+   ],
+   "tower_broken.nbt": [
+    29,
+    27,
+    29
+   ],
+   "tower_initial.nbt": [
+    29,
+    27,
+    29
+   ]
+  },
+  "non_air_blocks": {
+   "gateway.nbt": 36,
+   "pillar_bottom_1.nbt": 1081,
+   "pillar_bottom_2.nbt": 1393,
+   "pillar_bottom_3.nbt": 1749,
+   "pillar_bottom_4.nbt": 1306,
+   "pillar_bottom_5.nbt": 1691,
+   "pillar_bottom_6.nbt": 2136,
+   "pillar_bottom_7.nbt": 1530,
+   "pillar_bottom_8.nbt": 1988,
+   "pillar_bottom_9.nbt": 2523,
+   "pillar_broken_1.nbt": 1262,
+   "pillar_broken_2.nbt": 1621,
+   "pillar_broken_3.nbt": 1995,
+   "pillar_broken_4.nbt": 1489,
+   "pillar_broken_5.nbt": 1918,
+   "pillar_broken_6.nbt": 2379,
+   "pillar_broken_7.nbt": 1709,
+   "pillar_broken_8.nbt": 2238,
+   "pillar_broken_9.nbt": 2791,
+   "pillar_guarded_1.nbt": 1341,
+   "pillar_guarded_2.nbt": 1736,
+   "pillar_guarded_3.nbt": 2110,
+   "pillar_guarded_4.nbt": 1568,
+   "pillar_guarded_5.nbt": 2033,
+   "pillar_guarded_6.nbt": 2494,
+   "pillar_guarded_7.nbt": 1788,
+   "pillar_guarded_8.nbt": 2352,
+   "pillar_guarded_9.nbt": 2906,
+   "pillar_initial_1.nbt": 1182,
+   "pillar_initial_2.nbt": 1510,
+   "pillar_initial_3.nbt": 1882,
+   "pillar_initial_4.nbt": 1407,
+   "pillar_initial_5.nbt": 1808,
+   "pillar_initial_6.nbt": 2269,
+   "pillar_initial_7.nbt": 1631,
+   "pillar_initial_8.nbt": 2105,
+   "pillar_initial_9.nbt": 2656,
+   "spawn_platform.nbt": 290,
+   "tower_bottom_open.nbt": 338,
+   "tower_broken.nbt": 3732,
+   "tower_initial.nbt": 3794
+  }
+ },
+ "state_audit": {
+  "checked_against": "/home/adlf/Desktop/horizon/.local/horizon-client/26.3/facts.json",
+  "distinct_states": 56,
+  "distinct_blocks": 16,
+  "missing": []
+ },
+ "skipped": [
+  {
+   "path": "LICENSE_YungsBetterEndIsland",
+   "reason": "shipped as the port's LICENSE, outside content/"
+  },
+  {
+   "path": "META-INF/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "META-INF/MANIFEST.MF",
+   "reason": "loader metadata and service files, not content"
+  },
+  {
+   "path": "META-INF/neoforge.mods.toml",
+   "reason": "loader metadata and service files, not content"
+  },
+  {
+   "path": "META-INF/services/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "META-INF/services/com.yungnickyoung.minecraft.betterendisland.services.IModulesLoader",
+   "reason": "loader metadata and service files, not content"
+  },
+  {
+   "path": "META-INF/services/com.yungnickyoung.minecraft.betterendisland.services.IPlatformHelper",
+   "reason": "loader metadata and service files, not content"
+  },
+  {
+   "path": "assets/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "assets/betterendisland/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "assets/betterendisland/lang/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "betterendisland.mixins.json",
+   "reason": "code mod mixin config, not data"
+  },
+  {
+   "path": "catalogue_background.png",
+   "reason": "Catalogue's launcher page background"
+  },
+  {
+   "path": "catalogue_icon.png",
+   "reason": "Catalogue's launcher page image"
+  },
+  {
+   "path": "com/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/BetterEndIslandCommon.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/BetterEndIslandNeoForge.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/command/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/command/EndIslandCommand.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/config/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/config/BEIConfigNeoForge.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/EndDragonFightMixin.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/EndGatewayFeatureMixin.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/EndPlatformFeatureMixin.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/EndSpikeMixin.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/EndergeticExpansionMixins.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/PrimaryLevelDataMixin.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/ServerLevelMixin.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/SpikeFeatureMixin.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/TheEndGatewayBlockEntityMixin.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/accessor/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/mixin/accessor/EndDragonFightAccessor.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/module/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/module/CommandModule.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/module/ConfigModule.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/module/ConfigModuleNeoForge.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/module/StructureProcessorTypeModule.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/services/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/services/IModulesLoader.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/services/IPlatformHelper.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/services/NeoForgeModulesLoader.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/services/NeoForgePlatformHelper.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/services/Services.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/DragonRespawnStage$1.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/DragonRespawnStage$2.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/DragonRespawnStage$3.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/DragonRespawnStage$4.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/DragonRespawnStage$5.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/DragonRespawnStage.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/ExtraFightData.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/IBetterDragonFight.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/IEndSpike.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/IPrimaryLevelData.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/SpikeCacheLoader.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/feature/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/feature/BetterEndGatewayFeature.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/feature/BetterEndPodiumFeature.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/feature/BetterEndSpawnPlatformFeature.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/feature/BetterSpikeFeature.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/processor/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/processor/BlockReplaceProcessor.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/processor/DragonEggProcessor.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/processor/ObsidianProcessor.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/util/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/util/EndCrystalUtils.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/util/EndSpikeUtils.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/util/ExitPortalUtils.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "com/yungnickyoung/minecraft/betterendisland/world/util/WorldgenUtils.class",
+   "reason": "code: Java class, not data"
+  },
+  {
+   "path": "data/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "data/betterendisland/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "data/betterendisland/structure/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "data/betterendisland/tags/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "data/betterendisland/tags/block/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "data/minecraft/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "data/minecraft/tags/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "data/minecraft/tags/block/",
+   "reason": "directory entry"
+  },
+  {
+   "path": "logo.png",
+   "reason": "1200x240 marketing art, not game content and not a square icon"
+  },
+  {
+   "path": "pack.mcmeta",
+   "reason": "a data pack's metadata; the .hmod manifest replaces it"
+  }
+ ]
+}

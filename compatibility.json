@@ -1,0 +1,14 @@
+{
+  "horizon_revision": "7ec3f5b46c2cd06bff377e8080bffef3e7edff19",
+  "horizon_repository": "https://github.com/horizon-rust/horizon",
+  "horizon_mixins_revision": "e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+  "horizon_mixins_repository": "https://github.com/horizon-rust/horizon-mixins",
+  "mixin_schema": 6,
+  "source_sha256": {
+    "crates/horizon-client/src/game.rs": "d6c30f33f7884bd37a99ede658eed5ef3b7059d694a375ac803f0191d90e9f00",
+    "crates/horizon-client/src/game/runtime/hot_paths/mods.rs": "cea0ecb792118652c51f8fc9160c9a88699bd6dfa7faf35c1ab6b08599606913"
+  },
+  "game": "26.3",
+  "shared_binaries": "ports/_shared/bin/horizon-7ec3f5b",
+  "note": "content-only package: no native module, no plan; re-cut 0.2.0 (0b14f8a-era, compatibility.json formerly 1d63e0a) -> 0.2.1 at 7ec3f5b on 2026-12-15; the pins record the shared horizon-ctl/horizon-client the e2e uses and the template reader (worldgen/structure) it proves. game/mods.rs moved to game/runtime/hot_paths/mods.rs at this pin."
+}
