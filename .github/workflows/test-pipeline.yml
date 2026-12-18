@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: true
 env:
   MOD_ID: "betterendisland" # ADAPT: this port's mod id
-  RUN_SELFTEST: "false" # ADAPT: "true" only if tools/e2e.sh honors SELFTEST=1 (inverted leg must fail)
+  RUN_SELFTEST: "true" # ADAPT: this harness honors MODE=selftest (inverted leg must fail)
   MANIFEST_DIR: "content" # ADAPT: dir containing the buildable horizon-mod.toml
   CONTENT_DIR: "content" # ADAPT: carried content tree (patch --check / harness)
   SDK_PIN: "7ec3f5b46c2cd06bff377e8080bffef3e7edff19" # campaign pin (content manifest has no [native] pin)
@@ -436,7 +436,7 @@ jobs:
           tail -n 40 "$RUNNER_TEMP/e2e-transcript.log" 2>/dev/null || tail -n 40 "$RUNNER_TEMP/e2e-human.log"
           echo "EXIT:$code"
           exit $code
-      - name: Inverted SELFTEST leg (must fail; only when the harness honors SELFTEST=1)
+      - name: Inverted SELFTEST leg (must fail; MODE=selftest is this harness env selection)
         if: env.RUN_SELFTEST == 'true'
         shell: bash
         run: |
@@ -448,12 +448,12 @@ jobs:
               E2E_TMP="$E2E_ROOT/scratch" \
               SOCK="$E2E_ROOT/scratch/$MOD_ID-e2e.sock" GSOCK="$E2E_ROOT/scratch/$MOD_ID-e2e-guest.sock" \
               SHOT_DIR="$PWD/e2e-shots" LOG="$RUNNER_TEMP/e2e-selftest-transcript.log" \
-              SELFTEST=1 \
+              MODE=selftest \
               timeout 2400 bash tools/e2e.sh > "$RUNNER_TEMP/e2e-selftest.log" 2>&1
           code=$?
           tail -n 40 "$RUNNER_TEMP/e2e-selftest-transcript.log" 2>/dev/null || tail -n 40 "$RUNNER_TEMP/e2e-selftest.log"
           echo "EXIT:$code"
-          if [ $code -eq 0 ]; then echo "::error::SELFTEST=1 run PASSED — the inverted assertion did not fail (exit 0); the harness is not fail-capable under SELFTEST or does not honor the env"; exit 1; fi
+          if [ $code -eq 0 ]; then echo "::error::MODE=selftest run PASSED — the inverted assertion did not fail (exit 0); the harness is not fail-capable under SELFTEST or does not honor the env"; exit 1; fi
           echo "SELFTEST inverted leg failed as required (EXIT:$code)"
       - name: Upload e2e logs (text only; no Mojang-derived files ever)
         if: always()
